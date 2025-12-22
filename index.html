@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Proyecto de Inteligencia Artificial - Universidad Latina de Panamá">
-  <title>IA-ULAT — Portafolio</title>
+  <meta name="description" content="Portafolio de Josué Miranda - Ingeniería Biomédica e IA">
+  <title>Josué Miranda — Portafolio</title>
   <style>
     * {
       margin: 0;
@@ -19,6 +19,8 @@
       --dark: #1a1a2e;
       --light: #f8f9fa;
       --text: #2d3748;
+      --cardio: #ff4757; /* Color especial para CardioPredict */
+      --cert: #fbbf24;   /* Color dorado para Certificaciones */
     }
 
     body {
@@ -28,7 +30,7 @@
       overflow-x: hidden;
     }
 
-    /* Animated Background */
+    /* Fondo Animado */
     .bg-animation {
       position: fixed;
       top: 0;
@@ -62,7 +64,7 @@
       50% { transform: translateY(-20px); }
     }
 
-    /* Navigation */
+    /* Navegación */
     nav {
       position: fixed;
       top: 0;
@@ -139,14 +141,8 @@
     }
 
     @keyframes fadeInUp {
-      from {
-        opacity: 0;
-        transform: translateY(30px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
+      from { opacity: 0; transform: translateY(30px); }
+      to { opacity: 1; transform: translateY(0); }
     }
 
     .hero .greeting {
@@ -206,11 +202,15 @@
       box-shadow: 0 15px 40px rgba(0,0,0,0.4);
     }
 
-    /* Projects Section */
-    .projects {
-      min-height: 100vh;
+    /* Secciones Comunes (Proyectos y Certificaciones) */
+    .section-container {
       padding: 6rem 2rem;
       background: rgba(255,255,255,0.95);
+    }
+
+    /* Diferenciar fondo de certificaciones */
+    .section-cert {
+      background: #f0f4f8; /* Un tono ligeramente diferente */
     }
 
     .container {
@@ -251,6 +251,7 @@
       flex-direction: column;
     }
 
+    /* Barra superior de color en tarjetas */
     .project-card::before {
       content: '';
       position: absolute;
@@ -270,13 +271,6 @@
     .project-card:hover {
       transform: translateY(-10px);
       box-shadow: 0 20px 50px rgba(102, 126, 234, 0.3);
-    }
-
-    /* Estilo para iconos removido (sin emojis) */
-    .project-icon {
-      font-size: 3em;
-      margin-bottom: 1rem;
-      display: none;
     }
 
     .project-title {
@@ -306,6 +300,18 @@
 
     .project-link:hover {
       gap: 1rem;
+    }
+
+    /* Estilos específicos para Certificaciones */
+    .cert-card {
+      border-left: 5px solid var(--cert); /* Borde dorado a la izquierda */
+    }
+    
+    .cert-date {
+      font-size: 0.9em;
+      color: #888;
+      margin-bottom: 0.5rem;
+      font-weight: 500;
     }
 
     /* Footer */
@@ -355,34 +361,10 @@
 
     /* Responsive */
     @media (max-width: 768px) {
-      .hero .greeting {
-        font-size: 1em;
-      }
-
-      .hero h1 {
-        font-size: 2.5em;
-      }
-
-      .hero .subtitle {
-        font-size: 1.2em;
-      }
-
-      .hero .description {
-        font-size: 1em;
-        padding: 0 1rem;
-      }
-
-      .section-title {
-        font-size: 2em;
-      }
-
-      .nav-links {
-        display: none;
-      }
-
-      .projects-grid {
-        grid-template-columns: 1fr;
-      }
+      .hero h1 { font-size: 2.5em; }
+      .section-title { font-size: 2em; }
+      .nav-links { display: none; }
+      .projects-grid { grid-template-columns: 1fr; }
     }
 
     /* Scroll indicator */
@@ -395,48 +377,25 @@
     }
 
     @keyframes bounce {
-      0%, 20%, 50%, 80%, 100% {
-        transform: translateX(-50%) translateY(0);
-      }
-      40% {
-        transform: translateX(-50%) translateY(-10px);
-      }
-      60% {
-        transform: translateX(-50%) translateY(-5px);
-      }
+      0%, 20%, 50%, 80%, 100% { transform: translateX(-50%) translateY(0); }
+      40% { transform: translateX(-50%) translateY(-10px); }
+      60% { transform: translateX(-50%) translateY(-5px); }
     }
 
     .scroll-indicator span {
-      display: block;
-      width: 30px;
-      height: 50px;
-      border: 2px solid white;
-      border-radius: 25px;
-      position: relative;
+      display: block; width: 30px; height: 50px;
+      border: 2px solid white; border-radius: 25px; position: relative;
     }
 
     .scroll-indicator span::before {
-      content: '';
-      position: absolute;
-      top: 8px;
-      left: 50%;
-      width: 6px;
-      height: 6px;
-      background: white;
-      border-radius: 50%;
-      transform: translateX(-50%);
-      animation: scrollDown 2s infinite;
+      content: ''; position: absolute; top: 8px; left: 50%;
+      width: 6px; height: 6px; background: white; border-radius: 50%;
+      transform: translateX(-50%); animation: scrollDown 2s infinite;
     }
 
     @keyframes scrollDown {
-      0% {
-        top: 8px;
-        opacity: 1;
-      }
-      100% {
-        top: 30px;
-        opacity: 0;
-      }
+      0% { top: 8px; opacity: 1; }
+      100% { top: 30px; opacity: 0; }
     }
   </style>
 </head>
@@ -449,6 +408,7 @@
       <ul class="nav-links">
         <li><a href="#inicio">Inicio</a></li>
         <li><a href="#proyectos">Proyectos</a></li>
+        <li><a href="#certificaciones">Certificaciones</a></li>
       </ul>
     </div>
   </nav>
@@ -462,8 +422,7 @@
         Soy estudiante de Ingeniería Biomédica en la Universidad Latina de Panamá, 
         con interés en la aplicación de Inteligencia Artificial al área de la salud. 
         Me apasiona el desarrollo de soluciones tecnológicas que integren machine learning, 
-        análisis de datos y dispositivos médicos para mejorar la calidad de vida de las personas. 
-        Actualmente explorando clasificación, regresión y otras técnicas de IA aplicadas.
+        análisis de datos y dispositivos médicos para mejorar la calidad de vida de las personas.
       </p>
       <a href="#proyectos" class="cta-button">Ver Proyectos →</a>
       <div class="scroll-indicator">
@@ -472,7 +431,7 @@
     </div>
   </section>
 
-  <section class="projects" id="proyectos">
+  <section class="section-container" id="proyectos">
     <div class="container">
       <h2 class="section-title">Proyectos y Trabajos</h2>
       <p class="section-subtitle">Repositorio de tareas y laboratorios del curso de IA</p>
@@ -480,89 +439,110 @@
       <div class="projects-grid">
         
         <div class="project-card">
-          <h3 class="project-title">Proyecto: Clasificación de Estrés (Sueño)</h3>
+          <h3 class="project-title">Clasificación de Estrés</h3>
           <p class="project-description">
-            Proyecto completo de clasificación binaria. Incluye análisis exploratorio (EDA), limpieza, filtrado de outliers y creación de variable objetivo (nivel de estrés) del dataset de sueño. Posteriormente, implementa y evalúa modelos (Regresión Logística, etc.) con métricas como Precision, Recall, F1-Score y una UI interactiva.
+            Clasificación binaria utilizando análisis exploratorio (EDA), limpieza de datos y modelos como Regresión Logística. Incluye evaluación con métricas F1-Score y UI interactiva.
           </p>
-          <a href="https://github.com/JosueM028/IA/tree/main/Proyecto_Sueno" class="project-link" target="_blank">
-            Ver proyecto →
-          </a>
+          <a href="https://github.com/JosueM028/IA/tree/main/Proyecto_Sueno" class="project-link" target="_blank">Ver proyecto →</a>
         </div>
 
         <div class="project-card">
-          <h3 class="project-title">Proyecto: Regresión de Costos de Seguro</h3>
+          <h3 class="project-title">Regresión de Costos</h3>
           <p class="project-description">
-            Proyecto completo de regresión. Inicia con un análisis exploratorio (EDA) del dataset de costos de seguro, tratando valores faltantes, filtrando outliers (IQR) y dividiendo el set. Luego, implementa y compara modelos (Regresión Lineal, etc.) para predecir costos, evaluándolos con métricas como MAPE, MSE y RMSE.
+            Predicción de costos de seguros médicos mediante Regresión Lineal. Incluye tratamiento de outliers (IQR) y validación con MAPE/RMSE.
           </p>
-          <a href="https://github.com/JosueM028/IA/tree/main/Proyecto_Seg" class="project-link" target="_blank">
-            Ver proyecto →
-          </a>
+          <a href="https://github.com/JosueM028/IA/tree/main/Proyecto_Seg" class="project-link" target="_blank">Ver proyecto →</a>
         </div>
 
         <div class="project-card">
-          <h3 class="project-title">Proyecto: Clustering (Salud Mental)</h3>
+          <h3 class="project-title">Clustering Salud Mental</h3>
           <p class="project-description">
-            Implementación de un modelo no supervisado (K-Means) para segmentar pacientes según su estado mental. Incluye la determinación del número óptimo de clusters (n) usando los métodos de Codo (inercia) y Silueta (con Yellowbrick/Scikit-learn) y un análisis descriptivo de cada cluster para personal médico.
+            Segmentación no supervisada (K-Means) de pacientes. Determinación de clusters óptimos con Método del Codo y análisis de Silueta.
           </p>
-          <a href="https://github.com/JosueM028/Analisis-de-datos" class="project-link" target="_blank">
-            Ver proyecto →
-          </a>
+          <a href="https://github.com/JosueM028/Analisis-de-datos" class="project-link" target="_blank">Ver proyecto →</a>
         </div>
 
         <div class="project-card">
-          <h3 class="project-title">Clasificación de Rostros (CNN)</h3>
+          <h3 class="project-title">Clasificación CNN</h3>
           <p class="project-description">
-            Clasificación binaria (Natalie Portman vs Scarlett Johansson) utilizando <strong>TensorFlow y Python puro</strong> (sin Scikit-Learn). 
-            Se implementó una red neuronal convolucional (CNN) desde cero, incluyendo un pipeline eficiente con <code>tf.data</code>, 
-            Data Augmentation para balanceo de clases, limpieza de datos corruptos y evaluación mediante matriz de confusión personalizada.
+            Red Neuronal Convolucional (TensorFlow) para clasificación de rostros. Pipeline eficiente con <code>tf.data</code> y Data Augmentation.
           </p>
-          <a href="https://github.com/JosueM028/celebrity-face-classifier" class="project-link" target="_blank">
-            Ver proyecto →
-          </a>
+          <a href="https://github.com/JosueM028/celebrity-face-classifier" class="project-link" target="_blank">Ver proyecto →</a>
         </div>
 
         <div class="project-card">
-          <h3 class="project-title">Reconocimiento Facial Multiclase (VGG16)</h3>
+          <h3 class="project-title">Detección YOLOv8</h3>
           <p class="project-description">
-            Expansión del proyecto a 6 clases (incluyendo Denzel Washington, Megan Fox, etc.). Se construyó la arquitectura <strong>VGG16 desde cero</strong> para resolver el colapso de modo usando Batch Normalization. Incluye análisis de matriz de confusión multiclase y despliegue en una <strong>Web App con Flask</strong> para pruebas en tiempo real.
+            Entrenamiento de modelo YOLOv8 para detección de autos en tomas aéreas. Preparación de dataset y exportación a formato ONNX.
           </p>
-          <a href="https://github.com/JosueM028/celebrity-face-classifier" class="project-link" target="_blank">
-            Ver proyecto →
-          </a>
+          <a href="https://github.com/JosueM028/yolov8-aerial-analysis" class="project-link" target="_blank">Ver proyecto →</a>
         </div>
 
         <div class="project-card">
-          <h3 class="project-title">Detección de Autos en Tomas Aéreas (YOLOv8)</h3>
+          <h3 class="project-title">Clasificación de Razas (TL)</h3>
           <p class="project-description">
-            Preparación integral de dataset y entrenamiento para detección de objetos. Se desarrollaron scripts en <strong>Python</strong> para validar etiquetas, limpiar datos corruptos y dividir el set (train/val). El modelo fue entrenado con <strong>YOLOv8</strong> logrando métricas de precisión casi perfectas y exportado a formato <strong>ONNX</strong> para despliegue.
+            Modelo de Transfer Learning (MobileNetV2) para clasificación multiclase de razas de perros con 99% de precisión.
           </p>
-          <a href="https://github.com/JosueM028/yolov8-aerial-analysis" class="project-link" target="_blank">
-            Ver proyecto →
-          </a>
-        </div>
-<div class="project-card">
-          <h3 class="project-title">Clasificación de Razas de Perros (Transfer Learning)</h3>
-          <p class="project-description">
-            Implementación de un modelo de Inteligencia Artificial para clasificar múltiples razas de perros utilizando <strong>Transfer Learning</strong>.
-            Se basó en la arquitectura <strong>MobileNetV2</strong> pre-entrenada con ImageNet, logrando una <strong>precisión del 99%</strong> en la validación. A diferencia de un clasificador binario, este modelo distingue patrones complejos entre distintas razas con alta eficiencia.
-          </p>
-          <a href="https://github.com/JosueM028/IA" class="project-link" target="_blank">
-            Ver código y resultados →
-          </a>
+          <a href="https://github.com/JosueM028/IA" class="project-link" target="_blank">Ver proyecto →</a>
         </div>
 
         <div class="project-card" style="border: 2px solid #06b6d4; box-shadow: 0 0 15px rgba(6, 182, 212, 0.3);">
-          <h3 class="project-title" style="color: #06b6d4;">Midterm: PhysioAI (SaaS)</h3>
+          <h3 class="project-title" style="color: #06b6d4;">Midterm: PhysioAI</h3>
           <p class="project-description">
-            Plataforma web integral para tele-rehabilitación. Integra <strong>YOLOv7</strong> para analizar videos de ejercicios, contar repeticiones y validar posturas. <br><br>
-            <strong>Stack:</strong> React, FastAPI, Python. Incluye análisis financiero (VAN/TIR) con rentabilidad del 88%.
+            Plataforma SaaS de tele-rehabilitación con YOLOv7 para análisis de postura y conteo de ejercicios. Backend en FastAPI.
           </p>
-          <a href="https://github.com/JosueM028/PhysioAI-SaaS" class="project-link" target="_blank" style="font-weight: bold;">
-            Ver proyecto completo →
-          </a>
+          <a href="https://github.com/JosueM028/PhysioAI-SaaS" class="project-link" target="_blank" style="font-weight: bold;">Ver proyecto →</a>
         </div>
 
+        <div class="project-card" style="border: 2px solid #ff4757; box-shadow: 0 0 20px rgba(255, 71, 87, 0.2);">
+            <h3 class="project-title" style="color: #ff4757;">Proyecto Final: CardioPredict S.A.</h3>
+            <p class="project-description">
+              Plataforma SaaS B2B desarrollada en equipo para la predicción de riesgo cardiovascular. Integra un modelo <strong>XGBoost</strong> (81.97% precisión) servido vía <strong>FastAPI</strong>. <br><br>
+              <strong>Mi rol:</strong> Desarrollo de lógica financiera (VAN/TIR), documentación técnica IEEE y estructura del backend.
+            </p>
+            <a href="https://github.com/alanysmichelle812-commits/CardioPredict_IA" class="project-link" target="_blank" style="color: #ff4757; font-weight: bold;">
+              Ver repositorio del grupo →
+            </a>
         </div>
+
+      </div>
+    </div>
+  </section>
+
+  <section class="section-container section-cert" id="certificaciones">
+    <div class="container">
+      <h2 class="section-title">Certificaciones</h2>
+      <p class="section-subtitle">Formación profesional y cursos complementarios</p>
+      
+      <div class="projects-grid">
+        
+        <div class="project-card cert-card">
+          <h3 class="project-title">Nombre de la Certificación 1</h3>
+          <p class="cert-date">Emitido: Enero 2025</p>
+          <p class="project-description">
+            Descripción breve de lo aprendido. Ejemplo: Curso intensivo de Python para Ciencia de Datos, cubriendo Pandas, NumPy y Matplotlib.
+          </p>
+          <a href="#" class="project-link">Ver credencial →</a>
+        </div>
+
+        <div class="project-card cert-card">
+          <h3 class="project-title">Nombre de la Certificación 2</h3>
+          <p class="cert-date">Emitido: Diciembre 2024</p>
+          <p class="project-description">
+            Descripción breve. Ejemplo: Taller de despliegue de modelos de Machine Learning en la nube usando Docker y AWS.
+          </p>
+          <a href="#" class="project-link">Ver credencial →</a>
+        </div>
+
+        <div class="project-card cert-card">
+          <h3 class="project-title">Nombre de la Certificación 3</h3>
+          <p class="cert-date">Emitido: Noviembre 2024</p>
+          <p class="project-description">
+            Descripción breve. Ejemplo: Certificado en fundamentos de Ingeniería Biomédica y Bioética.
+          </p>
+          <a href="#" class="project-link">Ver credencial →</a>
+        </div>
+
       </div>
     </div>
   </section>
@@ -573,7 +553,7 @@
       <p>Estudiante de Ingeniería Biomédica</p>
       <p>Universidad Latina de Panamá</p>
       <div class="footer-links">
-        <a href="https://github.com/JosueM028/IA" target="_blank" title="GitHub">📁</a>
+        <a href="https://github.com/JosueM028" target="_blank" title="GitHub">📁</a>
         <a href="#inicio" title="Volver arriba">⬆️</a>
       </div>
       <p class="copyright">© 2025 Josué Miranda</p>
@@ -581,7 +561,7 @@
   </footer>
 
   <script>
-    // Smooth scroll
+    // Smooth scroll para navegación
     document.querySelectorAll('a[href^="#"]').forEach(anchor => {
       anchor.addEventListener('click', function (e) {
         e.preventDefault();
@@ -595,19 +575,14 @@
       });
     });
 
-    // Intersection Observer for animations
-    const observerOptions = {
-      threshold: 0.1,
-      rootMargin: '0px 0px -100px 0px'
-    };
-
+    // Animación al hacer scroll
     const observer = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
         if (entry.isIntersecting) {
           entry.target.style.animation = 'fadeInUp 0.8s ease forwards';
         }
       });
-    }, observerOptions);
+    }, { threshold: 0.1 });
 
     document.querySelectorAll('.project-card').forEach(card => {
       observer.observe(card);
@@ -615,5 +590,3 @@
   </script>
 </body>
 </html>
-
-
